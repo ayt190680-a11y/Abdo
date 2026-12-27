@@ -29,7 +29,7 @@ jobs:
         working-directory: game
         run: |
           npm install --legacy-peer-deps @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
-          npx cap init Arsonate com.arsonate.game --web-dir dist
+          echo '{"appId":"com.arsonate.game","appName":"Arsonate","webDir":"dist"}' > capacitor.config.json
           npx cap add android
           sed -i 's/<activity/<activity android:screenOrientation="sensorLandscape"/' android/app/src/main/AndroidManifest.xml
           cd android
